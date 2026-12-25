@@ -1,0 +1,21 @@
+# 施工产物与备份内容不入库（保留目录骨架）
+03-code/*
+!03-code/.gitkeep
+05-backups/*
+!05-backups/.gitkeep
+
+# 本地凭据与环境
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
