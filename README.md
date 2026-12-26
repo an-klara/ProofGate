@@ -31,6 +31,18 @@ ProofGate 的回答是五件事：治理区与生产区分离、三角制衡、�
 
 完整手册见 [WORKFLOW_PLAYBOOK.md](WORKFLOW_PLAYBOOK.md)。
 
+## 按风险选择维护级别
+
+不是每个工具都要走全套项目流程。按项目基线和本次变更风险取较高一级：
+
+| 级别 | 适用对象 | 治理方式 |
+|---|---|---|
+| L1 工具 | 本地脚本、个人工具箱，改动影响单点且可恢复 | 三件套（维护约定＋工具状态表＋变更日志）、已有调用审计、可核验的恢复点；无需逐次派卡、写回执或维护时间链 |
+| L2 项目 | 多人或多 Agent 协作、跨模块变更、共享服务发布 | 写清范围和验收条件，隔离施工，记录测试与回滚证据，由非施工者复核，按授权合入 |
+| L3 核心系统 | 共享鉴权、权限边界、审计策略、敏感数据流或不可逆生产操作 | 完整 7 步闭环、独立复核、人工批准后备份并受控上线、真机复验 |
+
+L1 入口与升级规则见 [docs/LIGHTWEIGHT.md](docs/LIGHTWEIGHT.md)，三件套模板在 [templates/toolbox/](templates/toolbox/)。分级决定治理强度，与规模分级（micro / standard / major）和运行授权（off / observe / auto）不能互相替代。
+
 ## 与 Spec Kit / BMAD 的差异
 
 | | ProofGate | Spec Kit | BMAD |
@@ -62,6 +74,8 @@ ProofGate 的回答是五件事：治理区与生产区分离、三角制衡、�
 ├── 03-code/                   # 隔离施工区（优先 git worktree）
 ├── 04-review/                 # 回执、复核报告与时间链索引
 ├── 05-backups/                # 上线前生产原件备份 + sha256_manifest.json
+├── docs/LIGHTWEIGHT.md        # L1 轻量维护模式与 L1/L2/L3 分级选用
+├── templates/toolbox/         # L1 三件套模板（AGENTS / TOOL_STATUS / CHANGELOG）
 └── examples/                  # 完整示例（派工卡 → 回执 → 时间链闭环）
 ```
 
@@ -69,7 +83,7 @@ ProofGate 的回答是五件事：治理区与生产区分离、三角制衡、�
 
 适用：中长期软件项目、多 Agent 协作、有人类最终拍板、生产变更需要可逆与证据链。
 
-不适用：一次性脚本、纯探索原型、无人值守全自动流水线（ProofGate 明确反对无限自修循环）。
+不适用完整流程：一次性脚本、纯探索原型（这类走 L1 轻量模式即可）、无人值守全自动流水线（ProofGate 明确反对无限自修循环）。
 
 ## 明确不做的事
 
